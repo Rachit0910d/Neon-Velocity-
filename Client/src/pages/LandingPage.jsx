@@ -31,20 +31,49 @@ const LandingPage = () => {
                 leaderboards, and secure your legacy in the premier competitive
                 gaming platform.
               </p>
-              <div className="flex flex-wrap gap-md">
-                <Link
-                  to="/login"
-                  className="bg-surface-variant text-on-surface border border-outline-variant hover:bg-surface-bright rounded px-lg py-md font-label-sm text-label-sm font-bold uppercase tracking-wider relative overflow-hidden transition-colors active:scale-95 shadow-lg"
-                >
-                  Login
-                </Link>
+              <div className="flex flex-col  gap-6 mt-8">
+                {/* For Players */}
+                <div>
+                  <h3 className="text-white/70 font-semibold mb-3 uppercase tracking-wider text-sm flex items-center gap-2">
+                    <span className="w-8 h-[1px] bg-white/20"></span> For Players
+                  </h3>
+                  <div className="flex flex-wrap gap-md">
+                    <Link
+                      to="/login"
+                      className=" text-white border  hover:bg-[#00f0ff]/90 rounded px-lg py-md font-label-sm text-label-sm font-bold uppercase tracking-wider relative overflow-hidden transition-colors active:scale-95 "
+                    >
+                      Player Login
+                    </Link>
 
-                <Link
-                  to="/signup"
-                  className="bg-transparent border border-outline-variant text-on-surface-variant rounded px-lg py-md font-label-sm text-label-sm uppercase tracking-wider hover:bg-surface-container-low transition-colors active:scale-95 glass-panel"
-                >
-                  SignUp
-                </Link>
+                    <Link
+                      to="/signup"
+                      className="bg-transparent border text-white rounded px-lg py-md font-label-sm text-label-sm uppercase tracking-wider hover:bg-[#00f0ff]/90 transition-colors active:scale-95 glass-panel"
+                    >
+                      Player SignUp
+                    </Link>
+                  </div>
+                </div>
+
+                {/* For Organizers */}
+                <div>
+                  <h3 className="text-white/70 font-semibold mb-3 uppercase tracking-wider text-sm flex items-center gap-2">
+                    <span className="w-8 h-[1px] bg-white/20"></span> For Tournament Organizers
+                  </h3>
+                  <div className="flex flex-wrap gap-md">
+                    <Link
+                      to="/organizer-login"
+                      className=" text-white border hover:bg-[#ff3366]/90 rounded px-lg py-md font-label-sm text-label-sm font-bold uppercase tracking-wider relative overflow-hidden transition-colors active:scale-95 "
+                    >
+                      Organizer Login
+                    </Link>
+                    <Link
+                      to="/organizer-signup"
+                      className="bg-transparent border text-white rounded px-lg py-md font-label-sm text-label-sm uppercase tracking-wider hover:bg-[#ff3366]/90 transition-colors active:scale-95 glass-panel"
+                    >
+                      Organizer SignUp
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

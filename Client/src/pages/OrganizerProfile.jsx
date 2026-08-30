@@ -1,9 +1,10 @@
 import React from "react";
+import bg from "../assets/screen1.png";
 import Footer from "../components/Footer.jsx";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../features/auth/authSlice.js";
-import api from "../api/axios.js";
+import {API} from "../api/organizerApi.js";
 import { Users, Trophy, DollarSign, Mail, MapPin, Globe, ShieldCheck } from "lucide-react";
 
 const OrganizerProfile = () => {
@@ -33,7 +34,7 @@ const OrganizerProfile = () => {
 
   const handleLogout = async () => {
     try {
-      await api.post("/users/logout");
+      await API.post("/organizers/logout");
     } catch (error) {
       console.log(error.response?.data || error);
     } finally {
@@ -44,11 +45,21 @@ const OrganizerProfile = () => {
 
   return (
     <div
-      className="bg-[#0b0e14] text-[#e1e2eb] min-h-screen"
+      className="relative text-[#e1e2eb] min-h-screen"
       style={{ fontFamily: "Metrophobic" }}
     >
+      <div className="absolute inset-0 z-[-1] pointer-events-none">
+        <img
+          alt="Atmospheric background for a professional gaming platform. High-tech obsidian and dark charcoal architectural space."
+          className="w-screen fixed top-0 bottom-0 h-screen object-cover opacity-60 mix-blend-luminosity pointer-events-none"
+          src={bg}
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-background via-background/40 to-transparent pointer-events-none"></div>
+        <div className="absolute inset-0 bg-linear-to-r from-background/90 via-background/60 to-transparent pointer-events-none"></div>
+      </div>
+
       {/* Navigation */}
-      <nav className="bg-[#1d2026]/80 backdrop-blur-xl sticky top-0 z-50 border-b border-[#00f0ff]/20 shadow-[0_0_20px_rgba(0,240,255,0.15)]">
+      <nav className=" backdrop-blur-lg sticky top-0 z-50 border-b border-[#00f0ff]/20 ">
         <div className="flex justify-between items-center h-20 px-4 sm:px-8 max-w-7xl mx-auto">
           <Link
             to="/"
@@ -58,14 +69,14 @@ const OrganizerProfile = () => {
           </Link>
           <div className="flex items-center gap-2 sm:gap-4">
             <Link
-              to="/organizer/dashboard"
-              className="hidden sm:block bg-[#00f0ff]/10 text-[#00f0ff] border border-[#00f0ff]/50 px-6 py-2 text-sm rounded font-bold hover:bg-[#00f0ff]/20 transition-all"
+              to="/organizer-dashboard"
+              className="hidden sm:block  text-[#00f0ff] border border-[#00f0ff]/50 px-6 py-2 text-sm rounded font-bold hover:bg-[#00f0ff]/20 transition-all"
             >
               Dashboard
             </Link>
             <Link
               to="/organizer-home"
-              className="bg-[#00f0ff] text-black px-4 sm:px-6 py-2 text-xs sm:text-sm rounded uppercase font-bold active:scale-95 transition-transform shadow-[0_0_10px_rgba(0,240,255,0.5)]"
+              className=" text-whi px-4 sm:px-6 py-2 text-xs sm:text-sm rounded uppercase font-bold active:scale-95 transition-transform shadow-[0_0_10px_rgba(0,240,255,0.5)]"
             >
               Home Page
             </Link>
@@ -78,9 +89,8 @@ const OrganizerProfile = () => {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-8 pb-20 mt-8">
         {/* Hero Section */}
-        <section className="relative w-full rounded-2xl overflow-hidden mb-12 border border-[#00f0ff]/20 neon-border">
+        <section className="relative w-full rounded-2xl overflow-hidden mb-12 border border-[#00f0ff]/20 ">
           <div className="h-48 sm:h-64 md:h-80 w-full relative">
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14] via-[#0b0e14]/40 to-transparent z-10"></div>
             <img
               className="w-full h-full object-cover opacity-60"
               alt="Organizer Banner"
@@ -90,7 +100,7 @@ const OrganizerProfile = () => {
           
           <div className="relative z-20 -mt-16 sm:-mt-24 px-4 sm:px-8 pb-8 flex flex-col md:flex-row justify-between items-end gap-6 md:gap-8">
             <div className="flex flex-col md:flex-row items-center md:items-end gap-4 md:gap-6 w-full">
-              <div className="w-28 h-28 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-xl overflow-hidden border-2 border-[#00f0ff] shadow-[0_0_20px_rgba(0,240,255,0.4)] shrink-0 bg-[#1d2026] relative group">
+              <div className="w-28 h-28 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-xl overflow-hidden border-2 border-[#00f0ff] shrink-0 bg-[#1d2026] relative group">
                 <img
                   className="w-full h-full object-contain p-2"
                   alt="Organizer Logo"
@@ -126,7 +136,7 @@ const OrganizerProfile = () => {
               >
                 LOGOUT
               </button>
-              <button className="bg-[#00f0ff] text-black px-6 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-sm rounded font-bold shadow-[0_0_15px_rgba(0,240,255,0.4)] hover:shadow-[0_0_25px_rgba(0,240,255,0.6)] transition-all active:scale-95 w-full sm:w-auto">
+              <button className="bg-[#00f0ff] text-black px-6 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-sm rounded font-bold transition-all active:scale-95 w-full sm:w-auto">
                 EDIT PROFILE
               </button>
             </div>
@@ -139,7 +149,6 @@ const OrganizerProfile = () => {
             {/* Quick Stats Grid */}
             <div className="grid grid-cols-2 gap-4">
               <div className="glass-panel p-4 sm:p-5 rounded-xl relative overflow-hidden group hover:-translate-y-1 transition-transform">
-                <div className="hatch-pattern absolute inset-0 opacity-10"></div>
                 <div className="relative z-10 flex flex-col gap-2">
                   <Trophy className="text-[#00f0ff] w-5 h-5 sm:w-6 sm:h-6 mb-1" />
                   <span className="text-[10px] sm:text-xs text-white/50 uppercase tracking-widest font-bold">
@@ -152,7 +161,6 @@ const OrganizerProfile = () => {
               </div>
               
               <div className="glass-panel p-4 sm:p-5 rounded-xl relative overflow-hidden group hover:-translate-y-1 transition-transform">
-                <div className="hatch-pattern absolute inset-0 opacity-10"></div>
                 <div className="relative z-10 flex flex-col gap-2">
                   <Users className="text-[#00f0ff] w-5 h-5 sm:w-6 sm:h-6 mb-1" />
                   <span className="text-[10px] sm:text-xs text-white/50 uppercase tracking-widest font-bold">
@@ -165,7 +173,6 @@ const OrganizerProfile = () => {
               </div>
 
               <div className="glass-panel p-4 sm:p-5 rounded-xl relative overflow-hidden group hover:-translate-y-1 transition-transform">
-                <div className="hatch-pattern absolute inset-0 opacity-10"></div>
                 <div className="relative z-10 flex flex-col gap-2">
                   <DollarSign className="text-green-400 w-5 h-5 sm:w-6 sm:h-6 mb-1" />
                   <span className="text-[10px] sm:text-xs text-white/50 uppercase tracking-widest font-bold">
@@ -178,7 +185,6 @@ const OrganizerProfile = () => {
               </div>
 
               <div className="glass-panel p-4 sm:p-5 rounded-xl relative overflow-hidden group hover:-translate-y-1 transition-transform">
-                <div className="hatch-pattern absolute inset-0 opacity-10"></div>
                 <div className="relative z-10 flex flex-col gap-2">
                   <span className="material-symbols-outlined text-[#ffb800] w-5 h-5 sm:w-6 sm:h-6 mb-1">star</span>
                   <span className="text-[10px] sm:text-xs text-white/50 uppercase tracking-widest font-bold">
@@ -194,7 +200,7 @@ const OrganizerProfile = () => {
             {/* Contact & Socials */}
             <div className="glass-panel p-5 sm:p-6 rounded-xl">
               <h3 className="text-lg sm:text-xl font-bold uppercase italic text-white mb-6 flex items-center gap-2">
-                <span className="w-2 h-5 sm:h-6 bg-[#00f0ff] rounded-sm shadow-[0_0_10px_rgba(0,240,255,0.5)]"></span>
+                <span className="w-2 h-5 sm:h-6 bg-[#00f0ff] rounded-sm "></span>
                 Contact & Details
               </h3>
               
@@ -242,8 +248,8 @@ const OrganizerProfile = () => {
           <div className="lg:col-span-8">
             <div className="flex justify-between items-end mb-6">
               <h2 className="text-xl sm:text-2xl font-black italic uppercase flex items-center gap-2 sm:gap-3">
-                <span className="w-2.5 sm:w-3 h-6 sm:h-8 bg-[#00f0ff] rounded-sm shadow-[0_0_15px_rgba(0,240,255,0.6)]"></span>
-                Recent Tournaments
+                <span className="w-2.5 sm:w-3 h-6 sm:h-8 bg-[#00f0ff] "></span>
+                Recently Organised Tournaments
               </h2>
               <Link to="/organizer-tournaments" className="text-xs sm:text-sm text-[#00f0ff] font-bold hover:underline">
                 View All
@@ -261,7 +267,7 @@ const OrganizerProfile = () => {
                   key={idx}
                   className="glass-panel p-4 sm:p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 hover:bg-white/5 transition-colors cursor-pointer group"
                   style={{
-                    borderLeftColor: tournament.status === "Live" ? "#00f0ff" : tournament.status === "Upcoming" ? "#8b5cf6" : "#4ade80"
+                    borderLeftColor: tournament.status === "Live" ? "#00f0ff" : tournament.status === "Upcoming" ? "#e2f65c" : "#00cef7"
                   }}
                 >
                   <div className="flex items-center gap-3 sm:gap-4">

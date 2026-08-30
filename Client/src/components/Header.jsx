@@ -57,19 +57,6 @@ const Header = () => {
         </div>
 
         <div className="flex items-center gap-md">
-          <Link
-            to="/organizer-login"
-            className="hidden md:block bg-blue-600 text-white hover:bg-blue-700 transition-colors rounded px-md py-sm font-label-sm text-label-sm active:scale-95 duration-150"
-          >
-            Login as Admin
-          </Link>
-          <Link
-            to="/organizer-signup"
-            className="hidden md:block border border-primary/20 text-primary hover:bg-white/5 transition-colors rounded px-md py-sm font-label-sm text-label-sm active:scale-95 duration-150"
-          >
-            SignUp as Admin
-          </Link>
-
           <div className="flex gap-sm">
             <button
               aria-label="Notifications"

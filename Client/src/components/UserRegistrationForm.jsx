@@ -47,7 +47,7 @@ const UserRegistrationForm = () => {
   };
 
   return (
-    <div className="flex flex-col items-center border border-white/10 w-120 shadow-2xl text-white bg-[#1f2937] gap-4 rounded-xl p-10 ">
+    <div className="flex flex-col items-center border border-white/10 w-140 shadow-2xl text-white bg-[#1f2937] gap-4 rounded-xl p-10 ">
       <h1 className="text-4xl font-bold" style={{ fontFamily: "Metrophobic" }}>
         NEON VELOCITY
       </h1>

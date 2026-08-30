@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { 
   Search, Filter, ChevronRight, ChevronLeft, 
   Trophy, TrendingUp, TrendingDown, MoreVertical, 
-  Shield, User, Crosshair
+  Shield, User, Crosshair,
+  ArrowLeft
 } from "lucide-react";
 import bg from "../assets/screen1.png";
 import { leaderboard } from "../services/players.data.js";
@@ -64,6 +65,17 @@ const PlayersStats = () => {
             </button>
           </div>
         </div>
+
+         <Link
+        to="/organizer-home"
+        className="inline-flex items-center gap-2 px-6 rounded-xl text-sm font-semibold text-white bg-black transition-all"
+        style={{
+          fontFamily: "Rajdhani, sans-serif",
+        }}
+      >
+        <ArrowLeft className="size-4" />
+        Back to Home
+      </Link>
 
         {/* Global Stats Overview */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

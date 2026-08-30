@@ -156,14 +156,7 @@ const OrganizerRevenue = () => {
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <Link
-              to="/organizer-home"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all hover:bg-white/10"
-              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', fontFamily: "Rajdhani, sans-serif" }}
-            >
-              <ArrowLeft className="size-4" />
-              Back
-            </Link>
+            
             <button
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-purple-600 hover:bg-purple-500 transition-colors shadow-[0_0_15px_rgba(139,92,246,0.3)]"
               style={{ fontFamily: "Rajdhani, sans-serif" }}
@@ -173,6 +166,17 @@ const OrganizerRevenue = () => {
             </button>
           </div>
         </div>
+
+         <Link
+        to="/organizer-home"
+        className="inline-flex items-center gap-2 px-6 py-1 rounded-xl text-sm font-semibold text-white bg-black transition-all"
+        style={{
+          fontFamily: "Rajdhani, sans-serif",
+        }}
+      >
+        <ArrowLeft className="size-4" />
+        Back to Home
+      </Link>
 
         {/* Top Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

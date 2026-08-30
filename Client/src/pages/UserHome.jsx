@@ -67,6 +67,248 @@ const UserHome = () => {
                   competitive gaming platform.
                 </p>
               </div>
+
+              {/* mac screen with games */}
+              <div
+                className="relative w-full max-w-md lg:max-w-[420px] lg:ml-10 rounded-2xl overflow-hidden flex-shrink-0 border border-white/10 z-10"
+                style={{ height: "380px" }}
+              >
+                <style>{`
+                  @keyframes dropStream {
+                    0% { transform: translateY(-380px); }
+                    100% { transform: translateY(380px); }
+                  }
+                  .game-card {
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
+                    border-radius: 16px;
+                    padding: 14px 16px;
+                    display: flex;
+                    align-items: center;
+                    gap: 14px;
+                    color: white;
+                    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+                    transition: all 0.3s ease;
+                  }
+                  .game-card:hover {
+                    background: rgba(255, 255, 255, 0.06);
+                    border-color: rgba(255, 255, 255, 0.2);
+                    transform: scale(1.02);
+                  }
+                  .stream-col {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 16px;
+                    position: absolute;
+                    width: 100%;
+                    top: 0;
+                  }
+                  .game-icon-box {
+                    width: 42px;
+                    height: 42px;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 800;
+                    font-size: 1.1rem;
+                    flex-shrink: 0;
+                  }
+                `}</style>
+
+                {/* Mac Title Bar */}
+                <div className="h-12 bg-white/5 border-b border-white/10 flex items-center px-4 gap-2 relative z-20 backdrop-blur-md">
+                  <div className="w-3.5 h-3.5 rounded-full bg-[#ff5f56] "></div>
+                  <div className="w-3.5 h-3.5 rounded-full bg-[#ffbd2e] "></div>
+                  <div className="w-3.5 h-3.5 rounded-full bg-[#27c93f] "></div>
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span
+                      className="text-xs font-semibold tracking-wider text-white/50 uppercase"
+                      style={{ fontFamily: "JetBrains Mono, monospace" }}
+                    >
+                      Arena_Live_Feed
+                    </span>
+                  </div>
+                </div>
+
+                {/* Main Screen Content */}
+                
+                  <div
+                    className="absolute inset-0 flex justify-center gap-6 px-4 pt-2"
+                    style={{
+                      WebkitMaskImage:
+                        "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+                      maskImage:
+                        "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+                    }}
+                  >
+                    <div className="relative w-44 h-full">
+                      <div
+                        className="stream-col"
+                        style={{ animation: "dropStream 10s linear infinite" }}
+                      >
+                        <div className="game-card">
+                          <div className="game-icon-box bg-gradient-to-br from-red-500/20 to-red-500/5 border border-red-500/30 text-red-400">
+                            V
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold">Valorant</div>
+                            <div className="text-[10px] text-white/40 uppercase tracking-wide">
+                              Live • 12K
+                            </div>
+                          </div>
+                        </div>
+                        <div className="game-card">
+                          <div className="game-icon-box bg-gradient-to-br from-orange-500/20 to-orange-500/5 border border-orange-500/30 text-orange-400">
+                            A
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold">Apex</div>
+                            <div className="text-[10px] text-white/40 uppercase tracking-wide">
+                              Live • 8K
+                            </div>
+                          </div>
+                        </div>
+                        <div className="game-card">
+                          <div className="game-icon-box bg-gradient-to-br from-yellow-500/20 to-yellow-500/5 border border-yellow-500/30 text-yellow-400">
+                            C
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold">CS2</div>
+                            <div className="text-[10px] text-white/40 uppercase tracking-wide">
+                              Starting
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        className="stream-col"
+                        style={{
+                          animation: "dropStream 10s linear infinite",
+                          animationDelay: "-5s",
+                        }}
+                      >
+                        <div className="game-card">
+                          <div className="game-icon-box bg-gradient-to-br from-green-500/20 to-green-500/5 border border-green-500/30 text-green-400">
+                            D
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold">Dota 2</div>
+                            <div className="text-[10px] text-white/40 uppercase tracking-wide">
+                              Live • 15K
+                            </div>
+                          </div>
+                        </div>
+                        <div className="game-card">
+                          <div className="game-icon-box bg-gradient-to-br from-blue-500/20 to-blue-500/5 border border-blue-500/30 text-blue-400">
+                            W
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold">Warzone</div>
+                            <div className="text-[10px] text-white/40 uppercase tracking-wide">
+                              Live • 5K
+                            </div>
+                          </div>
+                        </div>
+                        <div className="game-card">
+                          <div className="game-icon-box bg-gradient-to-br from-purple-500/20 to-purple-500/5 border border-purple-500/30 text-purple-400">
+                            H
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold">Halo</div>
+                            <div className="text-[10px] text-white/40 uppercase tracking-wide">
+                              Starting
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right Column */}
+                    <div className="relative w-44 h-full">
+                      <div
+                        className="stream-col"
+                        style={{ animation: "dropStream 12s linear infinite" }}
+                      >
+                        <div className="game-card">
+                          <div className="game-icon-box bg-gradient-to-br from-purple-500/20 to-purple-500/5 border border-purple-500/30 text-purple-400">
+                            L
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold">LoL</div>
+                            <div className="text-[10px] text-white/40 uppercase tracking-wide">
+                              Live • 22K
+                            </div>
+                          </div>
+                        </div>
+                        <div className="game-card">
+                          <div className="game-icon-box bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 border border-cyan-500/30 text-cyan-400">
+                            R
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold">Rocket L.</div>
+                            <div className="text-[10px] text-white/40 uppercase tracking-wide">
+                              Live • 9K
+                            </div>
+                          </div>
+                        </div>
+                        <div className="game-card">
+                          <div className="game-icon-box bg-gradient-to-br from-green-500/20 to-green-500/5 border border-green-500/30 text-green-400">
+                            B
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold">BGMI</div>
+                            <div className="text-[10px] text-white/40 uppercase tracking-wide">
+                              Starting
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        className="stream-col"
+                        style={{
+                          animation: "dropStream 12s linear infinite",
+                          animationDelay: "-6s",
+                        }}
+                      >
+                        <div className="game-card">
+                          <div className="game-icon-box bg-gradient-to-br from-pink-500/20 to-pink-500/5 border border-pink-500/30 text-pink-400">
+                            T
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold">Tekken 8</div>
+                            <div className="text-[10px] text-white/40 uppercase tracking-wide">
+                              Live • 4K
+                            </div>
+                          </div>
+                        </div>
+                        <div className="game-card">
+                          <div className="game-icon-box bg-gradient-to-br from-blue-500/20 to-blue-500/5 border border-blue-500/30 text-blue-400">
+                            F
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold">Fortnite</div>
+                            <div className="text-[10px] text-white/40 uppercase tracking-wide">
+                              Live • 18K
+                            </div>
+                          </div>
+                        </div>
+                        <div className="game-card">
+                          <div className="game-icon-box bg-gradient-to-br from-yellow-500/20 to-yellow-500/5 border border-yellow-500/30 text-yellow-400">
+                            R6
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold">R6 Siege</div>
+                            <div className="text-[10px] text-white/40 uppercase tracking-wide">
+                              Starting
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                
+              </div>
             </div>
           </div>
         </div>
