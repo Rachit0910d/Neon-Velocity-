@@ -1,6 +1,4 @@
-// tailwind.config.js
-
-module.exports = {
+export default {
   theme: {
     extend: {
       fontFamily: {
@@ -8,4 +6,4 @@ module.exports = {
       },
     },
   },
-};
+};

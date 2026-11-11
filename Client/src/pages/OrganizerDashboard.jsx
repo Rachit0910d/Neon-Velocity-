@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   AreaChart, Area, LineChart, Line, BarChart, Bar,
   RadialBarChart, RadialBar,
@@ -37,10 +37,9 @@ const GLASS = {
 const PURPLE = "#8b5cf6";
 const CYAN = "#06b6d4";
 const GREEN = "#22c55e";
-const AMBER = "#f59e0b";
 
 // ─── StatCard ─────────────────────────────────────────────────────────────────
-const StatCard = ({ icon: Icon, label, value, delta, positive, color, pulse }) => (
+const StatCard = ({ icon: Icon, label, value, delta, positive, color = CYAN, pulse }) => (
   <div
     className="rounded-2xl p-5 flex flex-col gap-3 relative overflow-hidden transition-transform duration-200 hover:-translate-y-0.5"
     style={GLASS}
@@ -51,9 +50,9 @@ const StatCard = ({ icon: Icon, label, value, delta, positive, color, pulse }) =
     <div className="flex items-start justify-between">
       <div
         className="size-10 rounded-xl flex items-center justify-center shrink-0"
-        style={{ border: `1px solid` }}
+        style={{ border: `1px solid ${color}40`, background: `${color}15` }}
       >
-        <Icon className="size-5" />
+        <Icon className="size-5" style={{ color }} />
       </div>
       {pulse && (
         <span className="flex items-center gap-1.5 text-xs font-mono" >
@@ -446,7 +445,7 @@ const OrganizerDashboard = () => {
             <div
               key={rank}
               className="rounded-xl p-3.5 text-center transition-transform duration-200 hover:-translate-y-0.5"
-              style={{ background: `black`, border: `1px solid` }}
+              style={{ background: `black`, border: `1px solid ${color || "#38bdf8"}` }}
             >
               <div className="size-9 rounded-lg flex items-center justify-center mx-auto mb-2 text-sm font-bold text-white" style={{ border: `1px solid blue` }}>
                 #{rank}

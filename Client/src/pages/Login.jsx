@@ -1,22 +1,23 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import bg from "../assets/screen1.png";
 import { Link, useNavigate } from "react-router-dom";
-import SocialLogin from "../components/SocialLogin";
+import SocialLogin from "../components/SocialLogin.jsx";
 import axios from "axios";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {
   loginFailure,
   loginStart,
   loginSuccess,
 } from "../features/auth/authSlice.js";
-import { store } from "../app/store.js";
 
 const Login = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isTermsAccepted, setIsTermsAccepted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const dispatch = useDispatch();
+  const { error } = useSelector((state) => state.auth);
 
   const submitHandler = async (e) => {
     e.preventDefault();
@@ -32,6 +33,7 @@ const Login = () => {
     };
 
     try {
+      setSubmitting(true);
       dispatch(loginStart());
       const response = await axios.post(
         `${import.meta.env.VITE_BASE_URL}/users/login`,
@@ -49,47 +51,56 @@ const Login = () => {
       setEmail("");
       setIsTermsAccepted(false);
       setPassword("");
-    } catch (error) {
-      dispatch(loginFailure(error.response?.data?.message || "Login Failed"));
+    } catch (err) {
+      dispatch(loginFailure(err.response?.data?.message || "Login Failed"));
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
     <div
-      className="bg-no-repeat flex justify-center items-center bg-border-0 bg-cover bg-center min-h-screen"
+      className="bg-no-repeat flex justify-center items-center bg-cover bg-center min-h-screen py-10 px-4 relative"
       style={{ backgroundImage: `url(${bg})` }}
     >
-      <div className="flex flex-col items-center border border-white/10 w-120 shadow-2xl text-white bg-[#1f2937] gap-4 rounded-xl p-10 ">
+      <div className="flex flex-col items-center border border-white/10 w-full max-w-md shadow-2xl text-white bg-[#1f2937]/90 backdrop-blur-md gap-4 rounded-xl p-8 z-10">
         <h1
-          className="text-4xl font-bold"
+          className="text-4xl font-bold tracking-wider"
           style={{ fontFamily: "Metrophobic" }}
         >
           NEON VELOCITY
         </h1>
-        <p className="pt-2 pb-2 text-sm Geist">Welcome Back</p>
+        <p className="text-sm">Welcome Back</p>
         <div className="h-px w-full bg-linear-to-r from-transparent via-gray-400 to-transparent"></div>
+
+        {error && (
+          <div className="w-full bg-red-500/20 border border-red-500/40 text-red-300 text-xs px-3 py-2 rounded-lg text-center">
+            {error}
+          </div>
+        )}
 
         <SocialLogin />
 
         <form
-          onSubmit={(e) => submitHandler(e)}
-          className="flex flex-col gap-4"
+          onSubmit={submitHandler}
+          className="flex flex-col gap-4 w-full"
           style={{ fontFamily: "Metrophobic" }}
         >
-          <div className="flex flex-col">
-            <label htmlFor="email">Email: </label>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="email" className="text-xs uppercase text-white/70">Email: </label>
             <input
-              type="text"
+              type="email"
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter secure email"
-              className="rounded shadow-white shadow p-3 hover:scale-x-95 bg-white text-[#4b5563]"
+              required
+              className="rounded-lg border border-white/10 p-3 bg-white/10 text-white placeholder-white/40 focus:outline-none focus:border-cyan-400"
             />
           </div>
 
-          <div className="flex flex-col">
-            <label htmlFor="passowrd">Password: </label>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="password" className="text-xs uppercase text-white/70">Password: </label>
             <input
               type="password"
               id="password"
@@ -97,63 +108,66 @@ const Login = () => {
               name="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="rounded shadow shadow-white p-3 hover:scale-x-95 bg-white mb-4 text-[#4b5563]"
+              required
+              className="rounded-lg border border-white/10 p-3 bg-white/10 text-white placeholder-white/40 focus:outline-none focus:border-cyan-400"
             />
           </div>
 
-          <div className="flex justify-end -mt-4 mb-2">
+          <div className="flex justify-end -mt-2">
             <Link
               to="/forgot-password"
-              className="text-sm text-blue-400 hover:text-blue-300 hover:underline"
-              style={{ fontFamily: "Geist" }}
+              className="text-xs text-cyan-400 hover:text-cyan-300 hover:underline"
             >
               Forgot Password?
             </Link>
           </div>
 
           <div
-            className="flex italic text-sm gap-2"
-            style={{ fontFamily: "Geist" }}
+            className="flex items-center text-sm gap-2"
           >
             <input
+              id="terms"
               checked={isTermsAccepted}
               onChange={(e) => setIsTermsAccepted(e.target.checked)}
               type="checkbox"
-              className="hover:scale-99 cursor-pointer"
+              className="cursor-pointer size-4"
             />
-            <p>
+            <label htmlFor="terms" className="text-xs text-white/80 cursor-pointer">
               I acknowledge the{" "}
-              <a className="text-blue-500 hover:scale-99 cursor-pointer">
+              <span className="text-cyan-400 underline">
                 Terms & Conditions
-              </a>{" "}
+              </span>{" "}
               and operational protocols.
-            </p>
+            </label>
           </div>
 
           <button
             type="submit"
-            className="p-4 bg-gray-500 w-full border-none shadow-black shadow-inner active:scale-95 cursor-pointer"
+            disabled={submitting}
+            className="p-3.5 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg transition-colors active:scale-98 cursor-pointer disabled:opacity-50"
             style={{ fontFamily: "Metrophobic" }}
           >
-            Login
+            {submitting ? "Logging In..." : "Login"}
           </button>
         </form>
 
         <div
           className="h-px w-full bg-linear-to-r from-transparent via-gray-400 to-transparent"
-          style={{ fontFamily: "Metrophobic" }}
         ></div>
 
-        <p className="text-[16px]" style={{ fontFamily: "Metrophobic" }}>
+        <p className="text-sm" style={{ fontFamily: "Metrophobic" }}>
           New User?{" "}
           <Link
             to="/signup"
-            className="text-blue-500 hover:scale-99 cursor-pointer"
+            className="text-cyan-400 hover:underline cursor-pointer"
           >
             Signup Here
           </Link>
         </p>
       </div>
+
+      <div className="absolute inset-0 bg-linear-to-t from-background via-background/40 to-transparent pointer-events-none"></div>
+      <div className="absolute inset-0 bg-linear-to-r from-background/90 via-background/60 to-transparent pointer-events-none"></div>
     </div>
   );
 };

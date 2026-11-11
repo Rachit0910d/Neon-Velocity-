@@ -386,6 +386,6 @@ organizerSchema.statics.hashPassword = async function (pass) {
   return await bcrypt.hash(pass, 10);
 };
 
-const Organizer = mongoose.model("organizer", organizerSchema);
+const Organizer = mongoose.model("Organizer", organizerSchema);
 
 export default Organizer;

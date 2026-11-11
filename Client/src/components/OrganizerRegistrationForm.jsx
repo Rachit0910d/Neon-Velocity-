@@ -393,14 +393,12 @@ const OrganizerRegistrationForm = () => {
               </div>
               <label htmlFor="terms" className="text-sm text-gray-400 ">
                 I acknowledge the{" "}
-                <a className="text-cyan-400 hover:text-cyan-300  transition-colors underline underline-offset-2">
-                  <Link
-                    to="/organizer-terms-conditions"
-                    className="cursor-pointer"
-                  >
-                    Terms & Conditions
-                  </Link>
-                </a>{" "}
+                <Link
+                  to="/organizer-terms-conditions"
+                  className="text-cyan-400 hover:text-cyan-300 transition-colors underline underline-offset-2 cursor-pointer"
+                >
+                  Terms & Conditions
+                </Link>{" "}
                 and operational protocols.
               </label>
             </div>

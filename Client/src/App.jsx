@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import UserRegistration from "./pages/UserRegistration.jsx";
 import { Routes, Route } from "react-router-dom";
 import Login from "./pages/Login.jsx";
@@ -33,6 +33,8 @@ import OrganizerSettings from "./pages/OrganizerSettings.jsx";
 import OrganizerGoogleRegister from "./pages/OrganizerGoogleRegister.jsx";
 import OrganizerAuthLoader from "./components/OrganizerAuthLoader.jsx";
 import OrganizerProtectedRoute from "./components/OrganizerProtectedRoute.jsx";
+import OrganizerCreateTournaments from "./pages/OrganizerCreateTournaments.jsx";
+import MyRegistrations from "./pages/MyRegistrations.jsx";
 
 const App = () => {
   const dispatch = useDispatch();
@@ -73,6 +75,14 @@ const App = () => {
         <Route path="/reset-password/:token" element={<ResetPassword />} />
 
         <Route path="/tournaments" element={<Tournaments />} />
+        <Route
+          path="/create-tournament"
+          element={<OrganizerCreateTournaments />}
+        />
+        <Route
+          path="/organizer-tournaments/new"
+          element={<OrganizerCreateTournaments />}
+        />
         <Route path="/tournaments/:id" element={<TournamentDetail />} />
         <Route path="/leaderboards" element={<LeaderBoards />} />
 
@@ -97,6 +107,8 @@ const App = () => {
           <Route path="/organizer-settings" element={<OrganizerSettings />} />
           <Route path="/create-team" element={<CreateTeam />} />
         </Route>
+
+        <Route path="/my-registrations" element={<MyRegistrations />} />
       </Routes>
     </>
   );

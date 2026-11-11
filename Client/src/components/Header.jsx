@@ -1,139 +1,134 @@
-import { Menu, X } from "lucide-react";
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { Menu, X, Bell, User } from "lucide-react";
 
 const Header = () => {
-
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="bg-surface-container/60 backdrop-blur-xl border-b border-white/10 fixed top-0 w-full z-50">
-      <div className="flex justify-between items-center px-lg h-16 w-full max-w-container-max mx-auto">
+    <header className="bg-surface-container/80 backdrop-blur-xl border-b border-white/10 fixed top-0 w-full z-50">
+      <div className="flex justify-between items-center px-4 md:px-8 h-16 w-full mx-auto">
         <Link
           to="/"
-          className="cursor-pointer font-headline-lg text-headline-lg font-extrabold text-on-surface tracking-tighter"
+          className="cursor-pointer font-extrabold text-xl md:text-2xl text-white tracking-tighter hover:opacity-90 transition-opacity"
         >
           Neon Velocity
         </Link>
 
-        <div className="hidden md:flex gap-lg font-label-sm text-label-sm">
-          <nav className="hidden lg:flex items-center gap-8">
+        <div className="hidden md:flex gap-6 font-medium text-sm">
+          <nav className="flex items-center gap-6">
             <NavLink
-                    to="/tournaments"
-                    className={({ isActive }) =>
-                      `border-b-2 transition-all duration-300 ${isActive
-                        ? "border-blue-500 text-blue-500"
-                        : "border-transparent text-white hover:border-blue-300"
-                      } text-on-surface-variant hover:bg-white/5 transition-colors px-3 py-2 rounded-md`
-                    }
-                  >
-                    Tournaments
-                  </NavLink>
-                  
-                  <NavLink
-                    to="/leaderboards"
-                    className={({ isActive }) =>
-                      `border-b-2 transition-all duration-300 ${isActive
-                        ? "border-blue-500 text-blue-500"
-                        : "border-transparent text-white hover:border-blue-300"
-                      } text-on-surface-variant hover:bg-white/5 transition-colors px-3 py-2 rounded-md`
-                    }
-                  >
-                    Leaderboard
-                  </NavLink>
+              to="/tournaments"
+              className={({ isActive }) =>
+                `border-b-2 transition-all duration-200 px-3 py-1.5 rounded-md ${
+                  isActive
+                    ? "border-cyan-400 text-cyan-400"
+                    : "border-transparent text-gray-300 hover:text-white hover:bg-white/5"
+                }`
+              }
+            >
+              Tournaments
+            </NavLink>
 
-                  <NavLink
-                    to="/user-home"
-                    className={({ isActive }) =>
-                      `border-b-2 transition-all duration-300 ${isActive
-                        ? "border-blue-500 text-blue-500"
-                        : "border-transparent text-white hover:border-blue-300"
-                      } text-on-surface-variant hover:bg-white/5 transition-colors px-3 py-2 rounded-md`
-                    }
-                  >
-                    Home
-                  </NavLink>
+            <NavLink
+              to="/leaderboards"
+              className={({ isActive }) =>
+                `border-b-2 transition-all duration-200 px-3 py-1.5 rounded-md ${
+                  isActive
+                    ? "border-cyan-400 text-cyan-400"
+                    : "border-transparent text-gray-300 hover:text-white hover:bg-white/5"
+                }`
+              }
+            >
+              Leaderboard
+            </NavLink>
+
+            <NavLink
+              to="/user-home"
+              className={({ isActive }) =>
+                `border-b-2 transition-all duration-200 px-3 py-1.5 rounded-md ${
+                  isActive
+                    ? "border-cyan-400 text-cyan-400"
+                    : "border-transparent text-gray-300 hover:text-white hover:bg-white/5"
+                }`
+              }
+            >
+              Home
+            </NavLink>
           </nav>
         </div>
 
-        <div className="flex items-center gap-md">
-          <div className="flex gap-sm">
-            <button
-              aria-label="Notifications"
-              className="text-on-surface-variant hover:bg-white/5 transition-colors active:scale-95 duration-150 p-2 rounded-md"
-            >
-              <span className="material-symbols-outlined">notifications</span>
-            </button>
+        <div className="flex items-center gap-2">
+          <button
+            aria-label="Notifications"
+            className="text-gray-300 hover:text-white hover:bg-white/5 transition-colors p-2 rounded-lg"
+          >
+            <Bell className="size-5" />
+          </button>
 
+          <Link
+            to="/user-profile"
+            aria-label="User Profile"
+            className="text-gray-300 hover:text-white hover:bg-white/5 transition-colors p-2 rounded-lg"
+          >
+            <User className="size-5" />
+          </Link>
 
-            <Link
-              to="/user-profile"
-              className="text-on-surface-variant hover:bg-white/5 transition-colors active:scale-95 duration-150 p-2 rounded-md"
-            >
-              <span className="material-symbols-outlined">person</span>
-            </Link>
+          <button
+            aria-label="Toggle navigation menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden text-gray-300 hover:text-white hover:bg-white/5 transition-colors p-2 rounded-lg"
+          >
+            {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+          </button>
 
-            <button
-              
-              className="lg:hidden text-on-surface-variant hover:bg-white/5 transition-colors active:scale-95 duration-150 p-2 rounded-md"
-            >
-              <span onClick={() => setMenuOpen(!menuOpen)} className="material-symbols-outlined">Menu</span>
-            </button>
+          {menuOpen && (
+            <div className="md:hidden absolute top-16 left-0 w-full bg-[#0f172a]/95 backdrop-blur-xl border-b border-white/10 p-4 transition-all shadow-xl">
+              <nav onClick={() => setMenuOpen(false)} className="flex flex-col gap-2">
+                <NavLink
+                  to="/tournaments"
+                  className={({ isActive }) =>
+                    `px-4 py-2.5 rounded-lg text-sm transition-colors ${
+                      isActive
+                        ? "bg-cyan-500/20 text-cyan-400 font-semibold"
+                        : "text-gray-300 hover:text-white hover:bg-white/5"
+                    }`
+                  }
+                >
+                  Tournaments
+                </NavLink>
 
-            
+                <NavLink
+                  to="/leaderboards"
+                  className={({ isActive }) =>
+                    `px-4 py-2.5 rounded-lg text-sm transition-colors ${
+                      isActive
+                        ? "bg-cyan-500/20 text-cyan-400 font-semibold"
+                        : "text-gray-300 hover:text-white hover:bg-white/5"
+                    }`
+                  }
+                >
+                  Leaderboard
+                </NavLink>
 
-            {menuOpen && (
-              <div className={`lg:hidden absolute top-16 left-0 w-full bg-[#0f172a] transition-all overflow-hiddentext-on-surface-variant active:scale-95 duration-150 p-2  ${menuOpen
-                ? "max-h-60 opacity-100"
-                : "max-h-0 opacity-0"
-                }`}>
-                <nav onClick={() => setMenuOpen(false)} className="flex flex-col">
-
-                  <NavLink
-                    to="/tournaments"
-                    className={({ isActive }) =>
-                      `border-b-2 transition-all duration-300 ${isActive
-                        ? "border-blue-500 text-blue-500"
-                        : "border-transparent text-white hover:border-blue-300"
-                      } text-on-surface-variant hover:bg-white/5 transition-colors px-3 py-2 rounded-md`
-                    }
-                  >
-                    Tournaments
-                  </NavLink>
-
-                  <NavLink
-                    to="/leaderboards"
-                    className={({ isActive }) =>
-                      `border-b-2 transition-all duration-300 ${isActive
-                        ? "border-blue-500 text-blue-500"
-                        : "border-transparent text-white hover:border-blue-300"
-                      } text-on-surface-variant hover:bg-white/5 transition-colors px-3 py-2 rounded-md`
-                    }
-                  >
-                    Leaderboard
-                  </NavLink>
-
-                  <NavLink
-                    to="/user-home"
-                    className={({ isActive }) =>
-                      `border-b-2 transition-all duration-300 ${isActive
-                        ? "border-blue-500 text-blue-500"
-                        : "border-transparent text-white hover:border-blue-300"
-                      } text-on-surface-variant hover:bg-white/5 transition-colors px-3 py-2 rounded-md`
-                    }
-                  >
-                    Home
-                  </NavLink>
-
-                </nav>
-              </div>
-            )}
-          </div>
-
-
+                <NavLink
+                  to="/user-home"
+                  className={({ isActive }) =>
+                    `px-4 py-2.5 rounded-lg text-sm transition-colors ${
+                      isActive
+                        ? "bg-cyan-500/20 text-cyan-400 font-semibold"
+                        : "text-gray-300 hover:text-white hover:bg-white/5"
+                    }`
+                  }
+                >
+                  Home
+                </NavLink>
+              </nav>
+            </div>
+          )}
         </div>
       </div>
-    </div>
+    </header>
   );
 };
 

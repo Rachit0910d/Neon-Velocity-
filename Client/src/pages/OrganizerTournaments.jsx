@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { getOrganizerTournaments } from "../api/tournamentApi.js";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Search,
   Plus,
@@ -14,7 +15,6 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import bg from "../assets/screen1.png";
-import { tournaments as initialTournaments } from "../services/tournament.data.js";
 
 const GLASS = {
   background: "rgba(10,12,26,0.72)",
@@ -42,14 +42,38 @@ const STATUS_COLORS = {
 };
 
 const OrganizerTournaments = () => {
+  const [tournaments, setTournaments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState("all");
+  const navigate = useNavigate();
 
-  const filteredTournaments = initialTournaments.filter((t) => {
+  useEffect(() => {
+    const fetchedTournaments = async () => {
+      try {
+        setLoading(true);
+
+        const response = await getOrganizerTournaments();
+
+        setTournaments(response.data || response || []);
+      } catch (error) {
+        console.error("Failed to fetch tournaments:", error);
+
+        setError(error.response?.data?.message || "Failed to load tournaments");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchedTournaments();
+  }, []);
+
+  const filteredTournaments = (tournaments || []).filter((t) => {
     const matchesSearch =
-      t.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      t.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       t.game.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus = filterStatus === "all" || t.status === filterStatus;
+    const matchesStatus = filterStatus === "all" || t.status.toLowerCase() === filterStatus;
     return matchesSearch && matchesStatus;
   });
 
@@ -84,6 +108,7 @@ const OrganizerTournaments = () => {
           </div>
           <div className="flex items-center gap-3">
             <button
+              onClick={() => navigate("/create-tournament")}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-purple-600 hover:bg-purple-500 transition-all shadow-[0_0_15px_rgba(139,92,246,0.3)] hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] hover:-translate-y-0.5"
               style={{
                 fontFamily: "Rajdhani, sans-serif",
@@ -156,15 +181,15 @@ const OrganizerTournaments = () => {
 
             return (
               <div
-                key={tournament.id}
+                key={tournament._id}
                 className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-purple-500/10"
                 style={GLASS}
               >
                 {/* Banner Image */}
                 <div className="h-32 w-full relative overflow-hidden">
                   <img
-                    src={tournament.image}
-                    alt={tournament.name}
+                    src={tournament.banner}
+                    alt={tournament.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c1a] via-[#0a0c1a]/60 to-transparent" />
@@ -209,7 +234,7 @@ const OrganizerTournaments = () => {
                       className="text-lg font-bold text-white leading-tight"
                       style={{ fontFamily: "Metrophobic" }}
                     >
-                      {tournament.name}
+                      {tournament.title}
                     </h3>
                   </div>
 
@@ -229,7 +254,7 @@ const OrganizerTournaments = () => {
                         className="text-sm font-bold text-green-400"
                         style={{ fontFamily: "JetBrains Mono, monospace" }}
                       >
-                        {tournament.prize}
+                        {tournament.prizePool}
                       </p>
                     </div>
 
@@ -247,7 +272,7 @@ const OrganizerTournaments = () => {
                         className="text-sm font-bold text-white"
                         style={{ fontFamily: "JetBrains Mono, monospace" }}
                       >
-                        {tournament.participants}{" "}
+                        {tournament.currentParticipants}{" "}
                         <span className="text-white/30">
                           / {tournament.maxParticipants}
                         </span>

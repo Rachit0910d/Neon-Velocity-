@@ -60,7 +60,7 @@ const OrganizerProfile = () => {
 
       {/* Navigation */}
       <nav className=" backdrop-blur-lg sticky top-0 z-50 border-b border-[#00f0ff]/20 ">
-        <div className="flex justify-between items-center h-20 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div className="flex justify-between items-center h-20 px-4 sm:px-8 w-full mx-auto">
           <Link
             to="/"
             className="cursor-pointer text-xl sm:text-2xl font-extrabold text-white tracking-tighter"
@@ -87,7 +87,7 @@ const OrganizerProfile = () => {
         </div>
       </nav>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-8 pb-20 mt-8">
+      <main className="w-full mx-auto px-4 sm:px-8 pb-20 mt-8">
         {/* Hero Section */}
         <section className="relative w-full rounded-2xl overflow-hidden mb-12 border border-[#00f0ff]/20 ">
           <div className="h-48 sm:h-64 md:h-80 w-full relative">

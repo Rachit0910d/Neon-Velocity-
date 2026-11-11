@@ -206,9 +206,7 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
         ),
       );
   } catch (error) {
-    throw new res.status(401).json(
-      new ApiError(401, "Invalid or expired refresh token."),
-    );
+    throw new ApiError(401, "Invalid or expired refresh token.");
   }
 });
 

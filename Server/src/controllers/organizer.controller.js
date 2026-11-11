@@ -2,6 +2,7 @@ import Organizer from "../models/organizer.model.js";
 import { ApiError } from "../utils/api-errors.js";
 import { ApiResponse } from "../utils/api-response.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
+import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import forgotPasswordTemplate from "../templates/forgotPassword.template.js";
 import sendEmail from "../utils/sendEmail.js";
@@ -558,27 +559,27 @@ export const refreshOrganizerToken = asyncHandler(async (req, res) => {
   const token = req.cookies?.refreshToken;
 
   if (!token) {
-    throw new ApiError(404, "Refresh token is not found");
+    throw new ApiError(401, "Refresh token is not found");
   }
 
-  const decoded = JWT.verify(token, process.env.REFRESH_TOKEN_SECRET);
+  const decoded = jwt.verify(token, process.env.REFRESH_TOKEN_SECRET);
 
-  const organizer = await Organizer.findById(decoded._id);
+  const organizer = await Organizer.findById(decoded?._id);
 
   if (!organizer) {
-    throw new ApiError(404, "Organizer not found");
+    throw new ApiError(401, "Organizer not found");
   }
 
   if (organizer.refreshToken !== token) {
-    throw new ApiError(400, "Invalid refresh token");
+    throw new ApiError(401, "Invalid refresh token");
   }
 
-  const accessToken = generateAuthToken();
+  const accessToken = organizer.generateAuthToken();
 
   const options = {
     httpOnly: true,
     sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.NODE_ENV?.trim() === "production",
   };
 
   res

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import bg from "../assets/screen1.png";
 import { Link, useNavigate } from "react-router-dom";
 import SocialLogin from "../components/SocialLogin";
@@ -14,9 +14,12 @@ const OrganizerLogin = () => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isTermsAccepted, setIsTermsAccepted] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const submitHandler = async (e) => {
     e.preventDefault();
+    setError("");
 
     if (!isTermsAccepted) {
       alert("Please accept Terms & conditions");
@@ -28,16 +31,23 @@ const OrganizerLogin = () => {
       password: password,
     };
 
-    const response = await api.post("/organizers/login", organizerData);
+    try {
+      setLoading(true);
+      const response = await api.post("/organizers/login", organizerData);
 
-    if (response.status === 200) {
-      dispatch(setOrganizer(response.data.data));
-      navigate("/organizer-home");
+      if (response.status === 200) {
+        dispatch(setOrganizer(response.data.data));
+        navigate("/organizer-home");
+      }
+
+      setEmail("");
+      setIsTermsAccepted(false);
+      setPassword("");
+    } catch (err) {
+      setError(err.response?.data?.message || "Organizer login failed. Please check your credentials.");
+    } finally {
+      setLoading(false);
     }
-
-    setEmail("");
-    setIsTermsAccepted(false);
-    setPassword("");
   };
 
   const handleGoogleSuccess = async (credentialResponse) => {
@@ -88,7 +98,7 @@ const OrganizerLogin = () => {
           <div className="relative z-10 p-10 flex flex-col justify-between h-full w-full">
             <div>
               <h1
-                className="text-4xl font-bold tracking-widest text-transparent bg-clip-text bg-blue-700 mb-2"
+                className="text-4xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400 mb-2"
                 style={{ fontFamily: "Metrophobic" }}
               >
                 NEON VELOCITY
@@ -125,6 +135,12 @@ const OrganizerLogin = () => {
               Login to your organization account.
             </p>
           </div>
+
+          {error && (
+            <div className="mb-4 w-full bg-red-500/20 border border-red-500/40 text-red-300 text-xs px-3 py-2.5 rounded-lg text-center">
+              {error}
+            </div>
+          )}
 
           <div className="flex justify-center items-start w-full">
             <SocialLogin type="organizer" onSuccess={handleGoogleSuccess} />
@@ -206,23 +222,22 @@ const OrganizerLogin = () => {
                   className="text-sm text-gray-400"
                 >
                   I acknowledge the{" "}
-                  <a className="text-cyan-400 hover:text-cyan-300 transition-colors underline underline-offset-2">
-                    <Link
-                      to="/organizer-terms-conditions"
-                      className="cursor-pointer"
-                    >
-                      Terms & Conditions
-                    </Link>
-                  </a>{" "}
+                  <Link
+                    to="/organizer-terms-conditions"
+                    className="text-cyan-400 hover:text-cyan-300 transition-colors underline underline-offset-2 cursor-pointer"
+                  >
+                    Terms & Conditions
+                  </Link>{" "}
                   and operational protocols.
                 </label>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 px-4 bg-blue-800 text-white rounded-lg font-bold tracking-widest uppercase transition-all active:scale-[0.98] cursor-pointer"
+                disabled={loading}
+                className="w-full py-3 px-4 bg-blue-800 hover:bg-blue-700 disabled:opacity-50 text-white rounded-lg font-bold tracking-widest uppercase transition-all active:scale-[0.98] cursor-pointer"
               >
-                LOGIN
+                {loading ? "LOGGING IN..." : "LOGIN"}
               </button>
             </div>
           </form>

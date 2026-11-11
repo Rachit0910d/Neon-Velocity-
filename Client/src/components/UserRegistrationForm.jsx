@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import SocialLogin from "./SocialLogin.jsx";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -6,15 +6,18 @@ import axios from "axios";
 const UserRegistrationForm = () => {
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
-  const [email, setemail] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [phone, setPhone] = useState("");
   const [isTermsAccepted, setIsTermsAccepted] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const submitHandler = async (e) => {
     e.preventDefault();
+    setError("");
 
-    if(!isTermsAccepted){
+    if (!isTermsAccepted) {
       alert("Please accept Terms & conditions");
       return;
     }
@@ -24,122 +27,145 @@ const UserRegistrationForm = () => {
       email: email,
       password: password,
       phone: phone,
-      termsAccepted: isTermsAccepted
+      termsAccepted: isTermsAccepted,
     };
 
-    const response = await axios.post(
-      `${import.meta.env.VITE_BASE_URL}/users/register`,
-      newUser,
-    );
+    try {
+      setLoading(true);
+      const response = await axios.post(
+        `${import.meta.env.VITE_BASE_URL}/users/register`,
+        newUser,
+      );
 
-    if (response.status === 201) {
-      console.log(response);
-      const data = response.data;
-      localStorage.setItem("token", data.token);
-      navigate("/login");
+      if (response.status === 201 || response.status === 200) {
+        const data = response.data;
+        if (data.token) {
+          localStorage.setItem("token", data.token);
+        }
+        navigate("/login");
+      }
+
+      setUsername("");
+      setPassword("");
+      setPhone("");
+      setEmail("");
+      setIsTermsAccepted(false);
+    } catch (err) {
+      setError(err.response?.data?.message || "Registration failed. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    setUsername("");
-    setPassword("");
-    setPhone("");
-    setemail("");
-    setIsTermsAccepted(false);
   };
 
   return (
-    <div className="flex flex-col items-center border border-white/10 w-140 shadow-2xl text-white bg-[#1f2937] gap-4 rounded-xl p-10 ">
-      <h1 className="text-4xl font-bold" style={{ fontFamily: "Metrophobic" }}>
+    <div className="flex flex-col items-center border border-white/10 w-full max-w-lg shadow-2xl text-white bg-[#1f2937]/90 backdrop-blur-md gap-4 rounded-xl p-8 z-10">
+      <h1 className="text-4xl font-bold tracking-wider" style={{ fontFamily: "Metrophobic" }}>
         NEON VELOCITY
       </h1>
-      <p className="pt-2 pb-2 text-sm Geist">Initiate System Access</p>
+      <p className="text-sm">Initiate System Access</p>
       <div className="h-px w-full bg-linear-to-r from-transparent via-gray-400 to-transparent"></div>
+
+      {error && (
+        <div className="w-full bg-red-500/20 border border-red-500/40 text-red-300 text-xs px-3 py-2 rounded-lg text-center">
+          {error}
+        </div>
+      )}
 
       <SocialLogin />
 
       <form
-        onSubmit={(e) => submitHandler(e)}
-        className="flex flex-col gap-4"
+        onSubmit={submitHandler}
+        className="flex flex-col gap-4 w-full"
         style={{ fontFamily: "Metrophobic" }}
       >
-        <div className="flex flex-col">
-          <label htmlFor="username">Username: </label>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="reg-username" className="text-xs uppercase text-white/70">Username: </label>
           <input
             type="text"
-            id="username"
+            id="reg-username"
             value={username}
             placeholder="Enter codename"
+            required
             onChange={(e) => setUsername(e.target.value)}
-            className="rounded shadow-white shadow p-3 hover:scale-x-95 bg-white text-[#4b5563]"
+            className="rounded-lg border border-white/10 p-3 bg-white/10 text-white placeholder-white/40 focus:outline-none focus:border-cyan-400"
           />
         </div>
 
-        <div className="flex flex-col">
-          <label htmlFor="email">Email: </label>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="reg-email" className="text-xs uppercase text-white/70">Email: </label>
           <input
-            type="text"
-            id="email"
+            type="email"
+            id="reg-email"
             value={email}
-            onChange={(e) => setemail(e.target.value)}
+            onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter secure email"
-            className="rounded shadow-white shadow p-3 hover:scale-x-95 bg-white text-[#4b5563]"
+            required
+            className="rounded-lg border border-white/10 p-3 bg-white/10 text-white placeholder-white/40 focus:outline-none focus:border-cyan-400"
           />
         </div>
 
-        <div className="flex gap-4">
-          <div>
-            <label htmlFor="passowrd">Password: </label>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="reg-password" className="text-xs uppercase text-white/70">Password: </label>
             <input
               type="password"
-              id="password"
+              id="reg-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter security key"
               name="password"
-              className="rounded shadow shadow-white p-3 hover:scale-x-95 bg-white text-[#4b5563]"
+              required
+              className="rounded-lg border border-white/10 p-3 bg-white/10 text-white placeholder-white/40 focus:outline-none focus:border-cyan-400"
             />
           </div>
 
-          <div>
-            <label htmlFor="phone">Phone No: </label>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="reg-phone" className="text-xs uppercase text-white/70">Phone No: </label>
             <input
               type="tel"
-              id="phone"
+              id="reg-phone"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Enter Phone number"
-              className="rounded shadow-white shadow p-3 hover:scale-x-95 bg-white text-[#4b5563]"
+              className="rounded-lg border border-white/10 p-3 bg-white/10 text-white placeholder-white/40 focus:outline-none focus:border-cyan-400"
             />
           </div>
         </div>
 
-        <div className="flex italic text-sm gap-2" style={{ fontFamily: "Geist" }}>
-          <input checked={isTermsAccepted} onChange={(e) => setIsTermsAccepted(e.target.checked)} type="checkbox" className="hover:scale-99 cursor-pointer" />
-          <p>
+        <div className="flex items-center text-sm gap-2">
+          <input
+            id="reg-terms"
+            checked={isTermsAccepted}
+            onChange={(e) => setIsTermsAccepted(e.target.checked)}
+            type="checkbox"
+            className="cursor-pointer size-4"
+          />
+          <label htmlFor="reg-terms" className="text-xs text-white/80 cursor-pointer">
             I acknowledge the{" "}
-            <a className="text-blue-500 hover:scale-99 cursor-pointer">
+            <span className="text-cyan-400 underline">
               Terms & Conditions
-            </a>{" "}
+            </span>{" "}
             and operational protocols.
-          </p>
+          </label>
         </div>
 
         <button
           type="submit"
-          className="p-4 bg-gray-500 w-full border-none shadow-black shadow-inner active:scale-99 cursor-pointer"
+          disabled={loading}
+          className="p-3.5 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg transition-colors active:scale-98 cursor-pointer disabled:opacity-50"
           style={{ fontFamily: "Metrophobic" }}
         >
-          INITIATE ONBOARDING
+          {loading ? "Registering..." : "INITIATE ONBOARDING"}
         </button>
       </form>
 
       <div
         className="h-px w-full bg-linear-to-r from-transparent via-gray-400 to-transparent"
-        style={{ fontFamily: "Metrophobic" }}
       ></div>
 
-      <p className="text-[16px]" style={{ fontFamily: "Metrophobic" }}>
+      <p className="text-sm" style={{ fontFamily: "Metrophobic" }}>
         Already registered?{" "}
-        <Link to="/login" className="text-blue-500 hover:scale-99 cursor-pointer">
+        <Link to="/login" className="text-cyan-400 hover:underline cursor-pointer">
           Login Here
         </Link>
       </p>

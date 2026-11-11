@@ -18,17 +18,7 @@ const tournamentSchema = new mongoose.Schema(
     game: {
       type: String,
       required: true,
-      enum: [
-        "BGMI",
-        "PUBG",
-        "Free Fire",
-        "Valorant",
-        "CS2",
-        "COD Mobile",
-        "Call of Duty",
-        "Apex Legends",
-        "Fortnite",
-      ],
+      trim: true
     },
 
     banner: {

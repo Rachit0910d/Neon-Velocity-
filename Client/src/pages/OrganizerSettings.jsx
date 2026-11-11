@@ -295,7 +295,7 @@ const OrganizerSettings = () => {
       )}
 
       {/* Content Area */}
-      <div className="relative z-10 max-w-7xl mx-auto space-y-8">
+      <div className="relative z-10 w-full mx-auto space-y-8">
 
         {/* Top Header Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl" style={GLASS}>

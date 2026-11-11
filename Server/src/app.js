@@ -9,7 +9,8 @@ import passport from "./config/passport.js";
 
 import userRoutes from "./routes/user.routes.js";
 import organizerRoutes from "./routes/organizer.routes.js";
-import tournamentRouter from "./routes/tournament.route.js";
+import tournamentRoutes from "./routes/tournament.route.js";
+import gameRoutes from "./routes/game.routes.js";
 
 import express from "express";
 const app = express();
@@ -17,7 +18,14 @@ const app = express();
 import cors from "cors";
 app.use(
     cors({
-        origin: "http://localhost:5173",
+        origin: (origin, callback) => {
+            if (!origin || /^https?:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) {
+                callback(null, true);
+                return;
+            }
+
+            callback(new Error("Origin is not allowed by CORS"));
+        },
         credentials: true
     })
 );
@@ -41,7 +49,8 @@ app.use(passport.session());
 
 app.use('/users', userRoutes);
 app.use("/organizers", organizerRoutes);
-app.use("/tournaments", tournamentRouter);
+app.use("/tournaments", tournamentRoutes);
+app.use("/games", gameRoutes);
 
 // Global error handling middleware
 app.use((err, req, res, next) => {

@@ -1,11 +1,9 @@
 import { useState } from "react";
-import { Outlet, Link, useLocation } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 
 import SidebarContent from "../components/SidebarContent.jsx";
 import {
-  ArrowLeft,
   Menu,
-  X,
   Trophy,
   Activity,
   Users,
@@ -23,7 +21,7 @@ const QUICK_ACTIONS = [
     description: "Setup a new competition in minutes.",
     icon: PlusCircle,
     color: "#8b5cf6",
-    link: "/organizer-tournaments/new",
+    link: "/create-tournament",
   },
   {
     title: "View Analytics",
@@ -59,14 +57,7 @@ const GLASS_PANEL = {
 
 const OrganizerHome = () => {
   const { organizer, loading } = useSelector((state) => state.organizerAuth);
-
-  const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-
-  const isActive = (item) =>
-    item.exact
-      ? location.pathname === item.path
-      : location.pathname.startsWith(item.path);
 
   return (
     <div
@@ -80,7 +71,7 @@ const OrganizerHome = () => {
         className="hidden lg:flex flex-col w-60 shrink-0 sticky top-0 bottom-0 h-screen"
         style={GLASS_PANEL}
       >
-        <SidebarContent />
+        <SidebarContent setSidebarOpen={setSidebarOpen} />
       </aside>
 
       {/* Mobile sidebar overlay */}
@@ -91,7 +82,7 @@ const OrganizerHome = () => {
             onClick={() => setSidebarOpen(false)}
           />
           <aside className="relative z-10 w-64 h-full" style={GLASS_PANEL}>
-            <SidebarContent />
+            <SidebarContent setSidebarOpen={setSidebarOpen} />
           </aside>
         </div>
       )}
@@ -131,7 +122,7 @@ const OrganizerHome = () => {
         {/* Page content */}
         <main className="flex-1 overflow-y-auto">
           {location.pathname === "/organizer-home" ? (
-            <div className="max-w-7xl mx-auto space-y-8 p-4 sm:p-6 lg:p-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <div className="w-full mx-auto space-y-8 p-4 sm:p-6 lg:p-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
               {/* Hero Banner */}
               <div
                 className="relative rounded-3xl overflow-hidden p-8 sm:p-12"
